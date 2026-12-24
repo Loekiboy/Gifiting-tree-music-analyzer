@@ -6,85 +6,71 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <div class="container">
-        <canvas id="canvas" width="800" height="800"></canvas>
-    </div>
+    <header>
+        <h1>
+            XMAS TREE AUDIO VISUALIZER!
+        </h1>
+    </header>
 
-    <script>
-        const file = document.getElementById("file");
-        const audio = document.getElementById("audio");
-        const canvas = document.getElementById("canvas");
-        const ctx = canvas.getContext("2d");
-
-        let txtValues = [0,0,22,22,22,22,22,22,22,22,22,22,22,22,22,22,99,97,96,95,93,92,91,89,87,86,85,83,82,81,79,78,77,75,74,72,71,70,68,68,66,65,64,62,61,60,58,57,55,54,78,77,75,74,73,71,70,69,67,66,65,63,62,60,59,58,57,56,54,53,52,50,49,47,46,45,43,42,41,39,38,36,35,33,32,54,52,51,50,48,48,46,45,44,43,41,40,39,37,35,34,33,31,30,29,27,26,25,23,22,21,20,18,17,16,14,14,12,11,10,8,7,6,4,3,2,0,0];
-
-
-        file.onchange = () => {
-            if (!file.files.length) return;
-            audio.src = URL.createObjectURL(file.files[0]); 
-        };
-
-        let audioCtx;
-        let analyzer;
-        let data;
+    <main>
+        <div class="input-container">
+            <p>Upload an audio file!</p>
+            <input type="file" id="file" accept="audio/*">
+        </div>
         
+        <div class="audio-container">
+            <p>Play the audio!</p>
+            <audio id="audio" controls></audio>
+        </div>
 
-        audio.onplay = () => {
-            if (!audioCtx) {
-                audioCtx = new AudioContext();
+        <div class="container">
+            <canvas id="canvas" width="800" height="800"></canvas>
+        </div>
 
-                const source = audioCtx.createMediaElementSource(audio);
-                analyzer = audioCtx.createAnalyser();
+    </main>
 
-                source.connect(analyzer);
-                analyzer.connect(audioCtx.destination);
+    <body>
+        <p id="count">0 messages!</p>
+        <p id="hint" hidden>tap the tree where you want your gift!</p>
+        <button id="hangButton">leave me music!</button>
+        <button id="cancelButton" class="outline" hidden>cancel :(</button>
+    </body>
 
-                analyzer.fftSize = 256;
-                data = new Uint8Array(analyzer.frequencyBinCount);
+     <dialog id="readBox">
+        <img id="readGift" alt="" width="80">
+        <p id="readMessage"></p>
+        <p id="readName" class="note"></p>
+        <button id="closeButton" class="outline">close</button>
+    </dialog>
 
-                analyzer.smoothingTimeConstant = 0.7;
+    <dialog id="writeBox">
+        <form id="form">
+            <h2>gimme some music >:]</h2>
 
-                draw();
-            }
+            <p>pick a disc:</p>
+            <div id="picker">
+                <label><input type="radio" name="gift" value="assets/red.png" checked><img src="assets/red.png" alt="Red gift"></label>
+                <label><input type="radio" name="gift" value="assets/green.png"><img src="assets/green.png" alt="Green gift"></label>
+                <label><input type="radio" name="gift" value="assets/blue.png"><img src="assets/blue.png" alt="Blue gift"></label>
+            </div>
 
-            audioCtx.resume();
-        };
+            <label for="nameInput">your name</label>
+            <input id="nameInput" type="text" maxlength="30" required>
 
-        function draw() {
-            analyzer.getByteFrequencyData(data);
+            <label for="messageInput">your message</label>
+            <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
 
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            <p class="note">everyone who visits this page can read your message and listen to your music :0</p>
 
-            const barHeight = canvas.height / data.length;
-            const centerX = canvas.width / 2;
+            <button type="submit">hang your music on tree :D </button>
+            <button type="button" id="formCancel" class="outline">cancel</button>
+        </form>
+    </dialog>
 
-            for (let i = 0; i < data.length; i++) {
-                const width = (txtValues[i] / 100) * 600 + data[i];
-                const half = width / 2;
-                const y = canvas.height - (1 + i) * barHeight;
-                const hue = (data[i] / 127.5 - 0.8) * 55 + 130
+    <footer>
+        <p>made with ❤️ and 🎄 by Loekman </p>
+    </footer>
 
-                ctx.fillStyle = `hsl(${hue}, 80%, 30%)`;
-
-                ctx.fillRect(
-                    centerX - half,
-                    y,
-                    half,
-                    barHeight - 0.1
-                );
-                ctx.fillRect(
-                    centerX,
-                    y,
-                    half,
-                    barHeight - 0.1
-                );
-                
-            }
-
-            requestAnimationFrame(draw);
-        }
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>

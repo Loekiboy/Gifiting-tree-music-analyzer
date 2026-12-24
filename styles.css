@@ -1,5 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap');
+
 .container {
     position: relative;
     display: inline-block;
     line-height: 0;
+}
+
+body {
+    background-color: #bb3a1a;
+    color: #1a811a;
+    font-family: 'Unbounded', cursive;
+    text-align: center;
+    padding: 6px 20px 6px 170px;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background-image: url("assets/overlay-bg.svg");
+    background-repeat: repeat;
+    background-size: auto;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
 }
