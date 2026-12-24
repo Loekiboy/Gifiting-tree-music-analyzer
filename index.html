@@ -23,23 +23,24 @@
             <audio id="audio" controls></audio>
         </div>
 
-        <div class="container">
+        <div class="container" id="tree">
             <canvas id="canvas" width="800" height="800"></canvas>
         </div>
 
     </main>
 
-    <body>
+    <section>
         <p id="count">0 messages!</p>
         <p id="hint" hidden>tap the tree where you want your gift!</p>
         <button id="hangButton">leave me music!</button>
         <button id="cancelButton" class="outline" hidden>cancel :(</button>
-    </body>
+    </section>
 
      <dialog id="readBox">
         <img id="readGift" alt="" width="80">
         <p id="readMessage"></p>
         <p id="readName" class="note"></p>
+        <a id="readMusic" target="_blank" rel="noopener noreferrer" hidden>Listen to their music</a>
         <button id="closeButton" class="outline">close</button>
     </dialog>
 
@@ -60,7 +61,11 @@
             <label for="messageInput">your message</label>
             <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
 
-            <p class="note">everyone who visits this page can read your message and listen to your music :0</p>
+            <label for="musicInput">link to your music</label>
+            <input id="musicInput" type="url" maxlength="300"
+                placeholder="https://..." required>
+
+            <p class="note">everyone who visits this page can read your message and view your music :0</p>
 
             <button type="submit">hang your music on tree :D </button>
             <button type="button" id="formCancel" class="outline">cancel</button>
@@ -71,6 +76,8 @@
         <p>made with ❤️ and 🎄 by Loekman </p>
     </footer>
 
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
