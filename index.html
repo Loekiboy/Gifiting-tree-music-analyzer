@@ -9,8 +9,7 @@
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio>
     <div class="container">
-        <canvas id="canvas" width="600" height="800"></canvas>
-        <img class="outline" src="outline.svg" alt="">
+        <canvas id="canvas" width="800" height="800"></canvas>
     </div>
 
     <script>
@@ -62,11 +61,12 @@
             const centerX = canvas.width / 2;
 
             for (let i = 0; i < data.length; i++) {
-                const width = (txtValues[i] / 100) * canvas.width + data[i] * 0.5;
+                const width = (txtValues[i] / 100) * 600 + data[i];
                 const half = width / 2;
                 const y = canvas.height - (1 + i) * barHeight;
+                const hue = (data[i] / 127.5 - 0.8) * 55 + 130
 
-                ctx.fillStyle = `hsl(${width}, 80%, 60%)`;
+                ctx.fillStyle = `hsl(${hue}, 80%, 30%)`;
 
                 ctx.fillRect(
                     centerX - half,
@@ -80,12 +80,6 @@
                     half,
                     barHeight - 0.1
                 );
-
-                ctx.strokeStyle = "rgba(0,0,0,0.15)";
-                ctx.beginPath();
-                ctx.moveTo(centerX, 0);
-                ctx.lineTo(centerX, canvas.height);
-                ctx.stroke();
                 
             }
 

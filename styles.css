@@ -3,12 +3,3 @@
     display: inline-block;
     line-height: 0;
 }
-
-.outline {
-    position: absolute;
-    width: 300px;
-    height: 800px;
-    left: 0;
-    top: 50%;
-    transform: translate(0, -50%);
-}
