@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Audio Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <input type="file" id="file" accept="audio/*">
+    <audio id="audio" controls></audio>
+    <div class="container">
+        <canvas id="canvas" width="600" height="800"></canvas>
+        <img class="outline" src="outline.svg" alt="">
+    </div>
+
+    <script>
+        const file = document.getElementById("file");
+        const audio = document.getElementById("audio");
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        let txtValues = [0,0,22,22,22,22,22,22,22,22,22,22,22,22,22,22,99,97,96,95,93,92,91,89,87,86,85,83,82,81,79,78,77,75,74,72,71,70,68,68,66,65,64,62,61,60,58,57,55,54,78,77,75,74,73,71,70,69,67,66,65,63,62,60,59,58,57,56,54,53,52,50,49,47,46,45,43,42,41,39,38,36,35,33,32,54,52,51,50,48,48,46,45,44,43,41,40,39,37,35,34,33,31,30,29,27,26,25,23,22,21,20,18,17,16,14,14,12,11,10,8,7,6,4,3,2,0,0];
+
+
+        file.onchange = () => {
+            if (!file.files.length) return;
+            audio.src = URL.createObjectURL(file.files[0]); 
+        };
+
+        let audioCtx;
+        let analyzer;
+        let data;
+        
+
+        audio.onplay = () => {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+
+                const source = audioCtx.createMediaElementSource(audio);
+                analyzer = audioCtx.createAnalyser();
+
+                source.connect(analyzer);
+                analyzer.connect(audioCtx.destination);
+
+                analyzer.fftSize = 256;
+                data = new Uint8Array(analyzer.frequencyBinCount);
+
+                analyzer.smoothingTimeConstant = 0.7;
+
+                draw();
+            }
+
+            audioCtx.resume();
+        };
+
+        function draw() {
+            analyzer.getByteFrequencyData(data);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const barHeight = canvas.height / data.length;
+            const centerX = canvas.width / 2;
+
+            for (let i = 0; i < data.length; i++) {
+                const width = (txtValues[i] / 100) * canvas.width + data[i] * 0.5;
+                const half = width / 2;
+                const y = canvas.height - (1 + i) * barHeight;
+
+                ctx.fillStyle = `hsl(${width}, 80%, 60%)`;
+
+                ctx.fillRect(
+                    centerX - half,
+                    y,
+                    half,
+                    barHeight - 0.1
+                );
+                ctx.fillRect(
+                    centerX,
+                    y,
+                    half,
+                    barHeight - 0.1
+                );
+
+                ctx.strokeStyle = "rgba(0,0,0,0.15)";
+                ctx.beginPath();
+                ctx.moveTo(centerX, 0);
+                ctx.lineTo(centerX, canvas.height);
+                ctx.stroke();
+                
+            }
+
+            requestAnimationFrame(draw);
+        }
+    </script>
+</body>
+</html>
